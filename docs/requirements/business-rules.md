@@ -16,7 +16,7 @@ Decided by the Tech Lead on 2026-11-17. Played on a single phone, passed between
 | **Skip** | The word on screen moves to the end of the round queue. |
 
 ## Match
-- **M1.** A match has exactly two pairs. Each pair has a required name, and the two names are different.
+- **M1.** A match has exactly two pairs. Each pair has a required name, and the two names are different. A name is stored without surrounding whitespace: `"  Super Couple\t"` is stored as `"Super Couple"`.
 - **M2.** Before the first round, each pair rolls a virtual six-sided die. The higher number plays first. On a tie, both pairs roll again until one number is higher. After that, pairs alternate, one round at a time: first pair, second pair, first pair, second pair...
 - **M3.** Each pair plays 4 rounds.
 - **M4.** In this increment, the match ends after the 4th round of each pair and shows the final score of both pairs.
@@ -35,7 +35,7 @@ Decided by the Tech Lead on 2026-11-17. Played on a single phone, passed between
 ## Words
 - **W1.** All 5 drawn words of a round are used (M6), whether they were hit, skipped, on screen when time ran out, or never shown.
 - **W2.** The word bank never contains the same word twice.
-- **W3.** Two texts (pair names in M1, words in W2) are the same when they match ignoring letter case and surrounding spaces. Accents and cedilla count: `Casa` and `casa ` are the same word; `avó` and `avô` are different words.
+- **W3.** Two texts (pair names in M1, words in W2) are the same when they match ignoring letter case and surrounding whitespace (spaces, tabs, line breaks). Accents and cedilla count: `Casa` and `casa ` are the same word; `avó` and `avô` are different words.
 
 ## Errors vs warnings
 | Kind | Rules | Behaviour |
