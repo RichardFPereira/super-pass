@@ -19,6 +19,12 @@ export function block(reason) {
   process.exit(2);
 }
 
+// Non-blocking: shows a message to the user and lets the action continue.
+export function warn(message) {
+  process.stdout.write(JSON.stringify({ systemMessage: `[guardrail] ${message}` }));
+  process.exit(0);
+}
+
 export function run(command, options = {}) {
   return execSync(command, { cwd: projectDir, stdio: ["ignore", "pipe", "pipe"], encoding: "utf8", ...options });
 }
