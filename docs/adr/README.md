@@ -8,5 +8,6 @@ ADRs are written when a real problem forces a decision. Accepted ADRs are never 
 | [0002](0002-use-slnx-solution-format.md) | Use the .slnx solution format | Accepted |
 | [0003](0003-domain-errors-as-exceptions.md) | Report domain rule violations with exceptions | Accepted |
 | [0004](0004-ordinal-ignore-case-text-comparison.md) | Compare texts with ordinal, case-insensitive comparison | Accepted |
+| [0005](0005-try-pattern-for-expected-invalid-input.md) | Use the Try pattern when invalid input is an expected outcome | Accepted |
 
 Already chosen, to be recorded when first used: Blazor WebAssembly as a static site, hosting on Vercel (Hobby plan).

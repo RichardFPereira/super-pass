@@ -1,6 +1,6 @@
 # Business rules — Increment 1: a match of normal rounds
 
-Decided by the Tech Lead on 2026-11-17. Played on a single phone, passed between players. No money round yet.
+Decided by the Tech Lead on 2026-11-17; word rules (W2, W4–W6) revised on 2026-11-20. Played on a single phone, passed between players. No money round yet.
 
 ## Glossary
 | Term | Meaning |
@@ -9,7 +9,7 @@ Decided by the Tech Lead on 2026-11-17. Played on a single phone, passed between
 | **Pair** | A team of two players. The game knows the pair, never which player gives clues or guesses. |
 | **Round** | One pair's turn: 30 seconds to guess up to 5 words. |
 | **Clue giver** | The pair member holding the phone. Sees the word, gives **oral** clues, and taps *Hit* or *Skip*. Not modelled by the game. |
-| **Word bank** | All words available to the game. Its content is original and maintained by the Tech Lead. |
+| **Word bank** | All words available to the game. Its content is original and maintained by the Tech Lead, outside the app. It is built from a list of texts; texts that are not valid words or that repeat a word are left out (W2, W4–W6). |
 | **Drawn word** | A word taken from the bank for a round. A drawn word is **used** for the rest of the match. |
 | **Round queue** | The 5 words drawn for a round, in the order they are shown. |
 | **Hit** | The clue giver confirms the partner guessed the word on screen. |
@@ -34,14 +34,19 @@ Decided by the Tech Lead on 2026-11-17. Played on a single phone, passed between
 
 ## Words
 - **W1.** All 5 drawn words of a round are used (M6), whether they were hit, skipped, on screen when time ran out, or never shown.
-- **W2.** The word bank never contains the same word twice.
+- **W2.** The word bank never contains the same word twice (compared with W3). When the list has the same word more than once, the first one stays and the others are left out: from `"casa"`, `"Casa"`, only `"casa"` stays.
 - **W3.** Two texts (pair names in M1, words in W2) are the same when they match ignoring letter case and surrounding whitespace (spaces, tabs, line breaks). Accents and cedilla count: `Casa` and `casa ` are the same word; `avó` and `avô` are different words.
+- **W4.** Each text in the list is cleaned before it enters the bank: surrounding whitespace is removed, hyphens at the beginning or at the end are removed, and two or more hyphens in a row become one. `"  Caixa "` → `"Caixa"`; `"-chuva"` → `"chuva"`; `"guarda--chuva"` → `"guarda-chuva"`.
+- **W5.** After cleaning, a text is a valid word when it is not empty and has only letters of the Latin alphabet (with or without accents, including `ç`) and hyphens. Any other text is left out of the bank: a missing text (`null`), an empty text (`""`, `"   "`, `"-"`), or a text with any other character, such as a digit, a space between words, an apostrophe, a quote or a letter from another alphabet (`"3D"`, `"caixa d'água"`, `"d'água"`). Valid: `"guarda-chuva"`, `"pé-de-moleque"`, `"maçã"`. An accent typed as a separate character after the letter (Unicode combining mark) is not a letter, so a text with one is left out (see ADR-0004).
+- **W6.** The bank is built in this order: clean each text (W4), leave out the invalid ones (W5), then leave out the repeated ones (W2). So `"guarda--chuva"` and `"guarda-chuva"` are the same word, and only the first stays.
 
 ## Errors vs warnings
 | Kind | Rules | Behaviour |
 |---|---|---|
-| **Invariant (error)** | M1, M5, M6, R6, W2 | The action is **rejected** and the message says why. Examples: two pairs with the same name; starting a match with fewer than 40 words; a *Hit* after the 30 seconds. |
-| **Warning** | — | None in this increment. |
+| **Invariant (error)** | M1, M5, M6, R6 | The action is **rejected** and the message says why. Examples: two pairs with the same name; starting a match with fewer than 40 words; a *Hit* after the 30 seconds. |
+| **Warning** | W2, W5 | The text is **left out silently** and the action goes on, so a mistake in the word list never stops the players from playing. The bank is maintained by the Tech Lead, not by the players, so the players cannot fix it during a match. The left-out texts are to be logged for the Tech Lead later (see out of scope). |
+
+Errors and warnings are about the players' input and the word list. A missing list of words (`null`) is a programming bug, not a word mistake, and is rejected (ADR-0003).
 
 ## Out of scope (for now)
-Money round and prize · winning condition and tie-break · words running out in the middle of a match · player names and roles · online play on several phones.
+Money round and prize · winning condition and tie-break · words running out in the middle of a match · player names and roles · online play on several phones · adding, editing or removing words from inside the app · logging the texts left out of the word bank · letters from alphabets other than Latin.
