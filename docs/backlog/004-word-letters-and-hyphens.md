@@ -18,13 +18,13 @@ Depends on item 003 (the word bank, trimming, missing and empty texts, repeated 
 
 ## Acceptance criteria
 
-- [ ] **Given** a compound word (`"guarda-chuva"`, `"pé-de-moleque"`), **when** a word bank is created, **then** the bank has the word as it is.
-- [ ] **Given** words with accents or cedilla (`"maçã"`, `"avô"`), **when** a word bank is created, **then** the bank has the words as they are.
-- [ ] **Given** a text with a hyphen at the beginning or at the end (`"-chuva"`, `"guarda-"`), **when** a word bank is created, **then** the bank has the word without it (`"chuva"`, `"guarda"`).
-- [ ] **Given** a text with two or more hyphens in a row (`"guarda--chuva"`, `"guarda---chuva"`), **when** a word bank is created, **then** the bank has the word with one hyphen (`"guarda-chuva"`).
-- [ ] **Given** a text made only of hyphens (`"-"`, `"---"`) next to `"Casa"`, **when** a word bank is created, **then** the bank has only `"Casa"`.
-- [ ] **Given** a text with a digit (`"3D"`) next to `"Casa"`, **when** a word bank is created, **then** the bank has only `"Casa"`.
-- [ ] **Given** a text with more than one word (`"caixa azul"`, `"caixa\tazul"`) next to `"Casa"`, **when** a word bank is created, **then** the bank has only `"Casa"`.
-- [ ] **Given** a text with an apostrophe or quotes (`"d'água"`, `"caixa d'água"`, `"\"casa\""`) next to `"Casa"`, **when** a word bank is created, **then** the bank has only `"Casa"`.
-- [ ] **Given** a text with letters from another alphabet (`"мир"`) next to `"Casa"`, **when** a word bank is created, **then** the bank has only `"Casa"`.
-- [ ] **Given** two texts that are the same word after cleaning (`"guarda--chuva"`, `"guarda-chuva"`), **when** a word bank is created, **then** the bank has only the first one, cleaned (`"guarda-chuva"`).
+- [x] **Given** a compound word (`"guarda-chuva"`, `"pé-de-moleque"`), **when** a word bank is created, **then** the bank has the word as it is.
+- [x] **Given** words with accents or cedilla (`"maçã"`, `"avô"`), **when** a word bank is created, **then** the bank has the words as they are.
+- [x] **Given** a text with a hyphen at the beginning or at the end (`"-chuva"`, `"guarda-"`), **when** a word bank is created, **then** the bank has the word without it (`"chuva"`, `"guarda"`).
+- [x] **Given** a text with two or more hyphens in a row (`"guarda--chuva"`, `"guarda---chuva"`), **when** a word bank is created, **then** the bank has the word with one hyphen (`"guarda-chuva"`).
+- [x] **Given** a text made only of hyphens (`"-"`, `"---"`) next to `"Casa"`, **when** a word bank is created, **then** the bank has only `"Casa"`.
+- [x] **Given** a text with a digit (`"3D"`) next to `"Casa"`, **when** a word bank is created, **then** the bank has only `"Casa"`.
+- [x] **Given** a text with more than one word (`"caixa azul"`, `"caixa\tazul"`) next to `"Casa"`, **when** a word bank is created, **then** the bank has only `"Casa"`.
+- [x] **Given** a text with an apostrophe or quotes (`"d'água"`, `"caixa d'água"`, `"\"casa\""`) next to `"Casa"`, **when** a word bank is created, **then** the bank has only `"Casa"`.
+- [x] **Given** a text with letters from another alphabet (`"мир"`) next to `"Casa"`, **when** a word bank is created, **then** the bank has only `"Casa"`.
+- [x] **Given** two texts that are the same word after cleaning (`"guarda--chuva"`, `"guarda-chuva"`), **when** a word bank is created, **then** the bank has only the first one, cleaned (`"guarda-chuva"`).

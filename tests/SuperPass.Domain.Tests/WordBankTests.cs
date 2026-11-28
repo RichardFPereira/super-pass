@@ -96,7 +96,16 @@ public class WordBankTests
     [InlineData("", "Casa")]
     [InlineData("   ", "Casa")]
     [InlineData("\t", "Casa")]
-    public void Constructor_WithEmptyTextAndValidText_CreatesBankWithValid(string textOne, string textTwo)
+    [InlineData("-", "Casa")]
+    [InlineData("---", "Casa")]
+    [InlineData("3D", "Casa")]
+    [InlineData("caixa azul", "Casa")]
+    [InlineData("caixa\tazul", "Casa")]
+    [InlineData("d'água", "Casa")]
+    [InlineData("caixa d'água", "Casa")]
+    [InlineData("\"casa\"", "Casa")]
+    [InlineData("мир", "Casa")]
+    public void Constructor_WithInvalidTextAndValidText_CreatesBankWithValid(string textOne, string textTwo)
     {
         // Arrange
         var wordList = new List<string> { textOne, textTwo };
@@ -134,5 +143,64 @@ public class WordBankTests
 
         // Assert
         Assert.Throws<ArgumentNullException>(act);
+    }
+
+    [Theory]
+    [InlineData("guarda-chuva", "pé-de-moleque")]
+    [InlineData("maçã", "avô")]
+
+    public void Constructor_WithValidText_CreatesBank(string textOne, string textTwo)
+    {
+        // Act
+        var wordBank = new WordBank(new List<string> { textOne, textTwo });
+
+        // Assert
+        Assert.Contains(wordBank.Words, word => word.Text == textOne);
+        Assert.Contains(wordBank.Words, word => word.Text == textTwo);
+        Assert.Equal(2, wordBank.Words.Count());
+
+    }
+
+    [Fact]
+    public void Constructor_WithSurroundingHyphens_CreatesBankWithHyphenTrimmed()
+    {
+        // Arrange
+        var textOne = "guarda-";
+        var textTwo = "-chuva";
+
+        // Act
+        var wordBank = new WordBank(new List<string> { textOne, textTwo });
+
+        // Assert
+        Assert.Contains(wordBank.Words, word => word.Text == "guarda");
+        Assert.Contains(wordBank.Words, word => word.Text == "chuva");
+        Assert.Equal(2, wordBank.Words.Count());
+    }
+
+    [Theory]
+    [InlineData("guarda--chuva")]
+    [InlineData("guarda---chuva")]
+    public void Constructor_WithRepeatedHyphens_CreatesBankWithOne(string text)
+    {
+        // Act
+        var wordBank = new WordBank(new List<string> { text });
+
+        // Assert
+        Assert.Contains(wordBank.Words, word => word.Text == "guarda-chuva");
+        Assert.Single(wordBank.Words);
+    }
+
+    [Fact]
+    public void Constructor_WithSameWordAfterCleaning_CreatesBankWithOne()
+    {
+        // Arrange
+        var wordList = new List<string> { "Guarda--chuva", "guarda-chuva" };
+
+        // Act
+        var wordBank = new WordBank(wordList);
+
+        // Assert
+        Assert.Single(wordBank.Words);
+        Assert.Contains(wordBank.Words, word => word.Text == "Guarda-chuva");
     }
 }

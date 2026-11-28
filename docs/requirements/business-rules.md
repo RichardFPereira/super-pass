@@ -1,6 +1,6 @@
 # Business rules — Increment 1: a match of normal rounds
 
-Decided by the Tech Lead on 2026-11-17; word rules (W2, W4–W6) revised on 2026-11-20. Played on a single phone, passed between players. No money round yet.
+Decided by the Tech Lead on 2026-11-17; word rules (W2, W4–W6) revised on 2026-11-20; W5 Latin letters defined on 2026-11-27. Played on a single phone, passed between players. No money round yet.
 
 ## Glossary
 | Term | Meaning |
@@ -37,7 +37,7 @@ Decided by the Tech Lead on 2026-11-17; word rules (W2, W4–W6) revised on 2026
 - **W2.** The word bank never contains the same word twice (compared with W3). When the list has the same word more than once, the first one stays and the others are left out: from `"casa"`, `"Casa"`, only `"casa"` stays.
 - **W3.** Two texts (pair names in M1, words in W2) are the same when they match ignoring letter case and surrounding whitespace (spaces, tabs, line breaks). Accents and cedilla count: `Casa` and `casa ` are the same word; `avó` and `avô` are different words.
 - **W4.** Each text in the list is cleaned before it enters the bank: surrounding whitespace is removed, hyphens at the beginning or at the end are removed, and two or more hyphens in a row become one. `"  Caixa "` → `"Caixa"`; `"-chuva"` → `"chuva"`; `"guarda--chuva"` → `"guarda-chuva"`.
-- **W5.** After cleaning, a text is a valid word when it is not empty and has only letters of the Latin alphabet (with or without accents, including `ç`) and hyphens. Any other text is left out of the bank: a missing text (`null`), an empty text (`""`, `"   "`, `"-"`), or a text with any other character, such as a digit, a space between words, an apostrophe, a quote or a letter from another alphabet (`"3D"`, `"caixa d'água"`, `"d'água"`). Valid: `"guarda-chuva"`, `"pé-de-moleque"`, `"maçã"`. An accent typed as a separate character after the letter (Unicode combining mark) is not a letter, so a text with one is left out (see ADR-0004).
+- **W5.** After cleaning, a text is a valid word when it is not empty and has only letters of the Latin alphabet (with or without accents, including `ç`) and hyphens. Any other text is left out of the bank: a missing text (`null`), an empty text (`""`, `"   "`, `"-"`), or a text with any other character, such as a digit, a space between words, an apostrophe, a quote or a letter from another alphabet (`"3D"`, `"caixa d'água"`, `"d'água"`). Valid: `"guarda-chuva"`, `"pé-de-moleque"`, `"maçã"`. An accent typed as a separate character after the letter (Unicode combining mark) is not a letter, so a text with one is left out (see ADR-0004). A Latin letter is a letter with upper and lower case (Unicode categories Lu and Ll) up to the end of the Latin Extended-B block (U+024F). So letters without case are left out, such as `ª`, `º` and click letters (`ǃ`), and so are Latin letters beyond Latin Extended-B, such as Vietnamese `ạ`. The micro sign `µ` has letter case and is accepted.
 - **W6.** The bank is built in this order: clean each text (W4), leave out the invalid ones (W5), then leave out the repeated ones (W2). So `"guarda--chuva"` and `"guarda-chuva"` are the same word, and only the first stays.
 
 ## Errors vs warnings
