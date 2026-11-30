@@ -1,6 +1,6 @@
 ---
 name: explain
-description: Mentor mode - explain a software concept (OOP, SOLID, design pattern, DDD, EF Core, async, cloud, CI/CD...) using this project's own code as the example, then check understanding. Use when the Tech Lead asks to explain or learn a concept.
+description: Use when the Tech Lead seeks to understand a software engineering concept, design decision, trade-off, or the difference between approaches ("explain X", "what is X?", "why X here?", "how does X work?", "X vs Y", "is this a code smell?"). Covers topics such as OOP, SOLID, design patterns, DDD, EF Core, testing, async, architecture, cloud, and CI/CD. Teaches using this repository's own code and architectural decisions as practical examples, then checks understanding. Intended for learning and conceptual reasoning, not implementing changes, fixing bugs, or conducting formal code reviews.
 ---
 
 # /explain <concept>
