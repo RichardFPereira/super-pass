@@ -6,13 +6,52 @@ Two pairs take turns. In each pair, one player holds the phone, sees the secret 
 
 The architecture is not designed up front. It grows from the problems each increment reveals, and every significant decision is recorded in [`docs/adr`](docs/adr).
 
-## How it is built
-- The game domain is written by hand. AI (Claude Code) acts as a mentor and reviewer.
-- The frontend (Blazor WebAssembly) is AI-generated and reviewed by me.
-- The rules are in [`AGENTS.md`](AGENTS.md).
-
 ## Status
-Increment 1: being defined. See [`docs/requirements/business-rules.md`](docs/requirements/business-rules.md).
+
+**Increment 1: a match of normal rounds.** The rules are defined in [`docs/requirements/business-rules.md`](docs/requirements/business-rules.md). Only the game domain exists so far, covered by unit tests; there is no UI yet.
+
+| Area | Rules | State |
+|---|---|---|
+| Pairs and match | M1 (two pairs, required and different names) | Done |
+| Word bank | W2–W6 (cleaning, valid words, no repeated words) | Done |
+| Match | M5 (at least 40 words to start) | Next: [#3](https://github.com/RichardFPereira/super-pass/issues/3) |
+| Match | M2–M4, M6 (first pair, rounds per pair, end of match, words drawn once) | Not started |
+| Round | R1–R7 (preparation, timer, *Hit*, *Skip*, score) | Not started |
+
+Open work: [GitHub issues](https://github.com/RichardFPereira/super-pass/issues).
+
+### Planned direction
+
+After M5, the word bank moves to a database with an API to maintain it (only the Tech Lead edits words, behind a login). The UI comes after that. The architecture for this step is not decided yet; it will be recorded in an ADR when the first increment needs it.
+
+## Getting started
+
+Requires the .NET 10 SDK (version pinned in [`global.json`](global.json)).
+
+```bash
+dotnet build
+dotnet test
+```
+
+## Project structure
+
+```
+src/SuperPass.Domain/          Game domain: Pair, Match, Word, WordBank
+tests/SuperPass.Domain.Tests/  xUnit tests for the domain
+docs/requirements/             Business rules of the current increment
+docs/adr/                      Architecture Decision Records
+docs/backlog/                  Frozen history of the first work items (001–004)
+.claude/                       AI agent setup: hooks, reviewer agent, skills
+```
+
+## How it is built
+
+- **The game domain and its tests are written by hand.** AI (Claude Code) acts as a mentor and reviewer, not as the author.
+- **The frontend** (Blazor) will be AI-generated and reviewed by me.
+- **Work items** are GitHub issues, one branch per issue (`feature/NNN-short-slug`), merged through pull requests.
+- **Decisions** are ADRs: written when a real problem forces a decision, never edited once accepted.
+- **AI rules** are in [`AGENTS.md`](AGENTS.md). The agent setup in [`.claude/`](.claude) adds guard hooks (risky commands, secrets), a build-and-test check when the agent stops, an independent `reviewer` agent and an `explain` skill for learning concepts from this codebase.
 
 ## License
+
 MIT
