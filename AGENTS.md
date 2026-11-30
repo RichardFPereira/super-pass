@@ -8,7 +8,7 @@ SuperPass is a party word-guessing game played in the browser, built **increment
 - Stack: .NET 10 / C#, Blazor WebAssembly (static site), xUnit. Everything else is decided **when a real problem asks for it**, through an ADR.
 - Business rules of the current increment: `docs/requirements/business-rules.md` (written by the Tech Lead).
 - Decisions: `docs/adr/`.
-- Work items: GitHub issues when available; otherwise local files in `docs/backlog/`.
+- Work items: GitHub issues (template `.github/ISSUE_TEMPLATE/feature.yml`). Branch `feature/NNN-short-slug`, where `NNN` is the issue number with three digits (issue #1 → `feature/001-...`). `docs/backlog/` is frozen history (local items 001–004, before GitHub issues).
 
 ## Language
 Code, commits, issues, PRs and docs in **English**. Answer the Tech Lead in the language they use.

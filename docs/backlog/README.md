@@ -1,5 +1,7 @@
 # Local backlog
 
+> **Frozen on 2026-11-28.** Items 001–004 are kept as history and are not edited any more. New work items are GitHub issues; their numbering starts again at #1.
+
 Used while GitHub is not available. One file per work item: `NNN-short-slug.md` (e.g. `001-play-a-round.md`), using the same fields as the GitHub issue template:
 
 ```markdown
