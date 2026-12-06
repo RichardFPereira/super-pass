@@ -1,0 +1,33 @@
+# Remote quality gate (ADR-0006). The ruleset on main requires the job "quality".
+# Keep the job name in sync with the ruleset.
+name: Quality
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: quality
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Restore
+        run: dotnet restore
+
+      - name: Check formatting
+        run: dotnet format whitespace --verify-no-changes --no-restore
+
+      - name: Lint (build with warnings as errors)
+        run: dotnet build --no-restore -warnaserror
+
+      - name: Test
+        run: dotnet test --no-build
