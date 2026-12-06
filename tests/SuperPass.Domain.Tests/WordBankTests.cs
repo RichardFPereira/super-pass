@@ -14,7 +14,7 @@ public class WordBankTests
         // Assert
         Assert.Contains(wordBank.Words, word => word.Text == "Casa");
         Assert.Contains(wordBank.Words, word => word.Text == "Praia");
-        Assert.Equal(2, wordBank.Words.Count());
+        Assert.Equal(2, wordBank.Words.Count);
     }
 
     [Fact]
@@ -73,7 +73,7 @@ public class WordBankTests
         // Assert
         Assert.Contains(wordBank.Words, word => word.Text == "avô");
         Assert.Contains(wordBank.Words, word => word.Text == "avó");
-        Assert.Equal(2, wordBank.Words.Count());
+        Assert.Equal(2, wordBank.Words.Count);
     }
 
     [Theory]
@@ -157,7 +157,7 @@ public class WordBankTests
         // Assert
         Assert.Contains(wordBank.Words, word => word.Text == textOne);
         Assert.Contains(wordBank.Words, word => word.Text == textTwo);
-        Assert.Equal(2, wordBank.Words.Count());
+        Assert.Equal(2, wordBank.Words.Count);
 
     }
 
@@ -174,7 +174,7 @@ public class WordBankTests
         // Assert
         Assert.Contains(wordBank.Words, word => word.Text == "guarda");
         Assert.Contains(wordBank.Words, word => word.Text == "chuva");
-        Assert.Equal(2, wordBank.Words.Count());
+        Assert.Equal(2, wordBank.Words.Count);
     }
 
     [Theory]

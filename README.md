@@ -33,6 +33,23 @@ dotnet build
 dotnet test
 ```
 
+### Quality gates
+
+Formatting and lint are checked before code reaches `main` ([ADR-0006](docs/adr/0006-local-and-remote-quality-gates.md)). Rules live in [`.editorconfig`](.editorconfig) and [`Directory.Build.props`](Directory.Build.props).
+
+| Check | Command | Fix |
+|---|---|---|
+| Formatting | `dotnet format whitespace --verify-no-changes` | `dotnet format whitespace` |
+| Lint (SDK Roslyn analyzers) | `dotnet build -warnaserror` | Fix the reported warnings; `dotnet format style` fixes some style rules |
+
+- **Local gate:** a `pre-push` hook runs both checks (not the tests). Enable it once per clone:
+
+  ```bash
+  git config core.hooksPath .githooks
+  ```
+
+- **Remote gate:** the [Quality workflow](.github/workflows/quality.yml) runs both checks and the tests on every pull request to `main`. A ruleset blocks the merge while it fails, with no bypass.
+
 ## Project structure
 
 ```

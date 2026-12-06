@@ -1,0 +1,10 @@
+<Project>
+
+  <!-- Lint with the Roslyn analyzers that ship with the .NET SDK (ADR-0006).
+       Warnings are not errors here; the quality gates build with -warnaserror. -->
+  <PropertyGroup>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+  </PropertyGroup>
+
+</Project>

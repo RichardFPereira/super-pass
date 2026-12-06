@@ -1,0 +1,18 @@
+#!/bin/sh
+# Local quality gate (ADR-0006): formatting and lint, no tests.
+# Enable once per clone: git config core.hooksPath .githooks
+set -e
+
+echo "pre-push: checking formatting..."
+if ! dotnet format whitespace --verify-no-changes; then
+    echo "pre-push: formatting check failed. Fix with: dotnet format whitespace" >&2
+    exit 1
+fi
+
+echo "pre-push: building with analyzers (warnings as errors)..."
+if ! dotnet build -warnaserror --nologo -v quiet; then
+    echo "pre-push: lint failed. Fix the warnings above." >&2
+    exit 1
+fi
+
+echo "pre-push: OK"

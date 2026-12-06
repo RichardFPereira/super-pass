@@ -1,0 +1,21 @@
+# Single source of formatting rules and analyzer severities (ADR-0006).
+# Start small; add a rule when a real case asks for it.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{csproj,props,targets,slnx,xml,json,yml,yaml}]
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false
+
+[tests/**.cs]
+# Test names use Method_Scenario_Expected; underscores are the convention there.
+dotnet_diagnostic.CA1707.severity = none
