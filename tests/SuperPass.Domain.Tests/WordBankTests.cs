@@ -105,6 +105,7 @@ public class WordBankTests
     [InlineData("caixa d'água", "Casa")]
     [InlineData("\"casa\"", "Casa")]
     [InlineData("мир", "Casa")]
+    // Combining acute accent (U+0301) after "o": shows as "av\u00f3" in test output, but the mark is not a letter (W5).
     [InlineData("avo\u0301", "Casa")]
     public void Constructor_WithInvalidTextAndValidText_CreatesBankWithValid(string textOne, string textTwo)
     {
