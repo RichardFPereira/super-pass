@@ -4,16 +4,28 @@ public class PairTests
 {
     [Theory]
     [InlineData("")]
-    [InlineData(null)]
     [InlineData("   ")]
     [InlineData("\t")]
-    public void Constructor_WithMissingName_Throws(string? invalidName)
+    public void Constructor_WithEmptyName_Throws(string invalidName)
     {
+        // Act
+        var act = () => new Pair(invalidName);
+
+        // Assert
+        Assert.Throws<ArgumentException>(act);
+    }
+
+    [Fact]
+    public void Constructor_WithMissingName_Throws()
+    {
+        // Arrange
+        string? invalidName = null;
+
         // Act
         var act = () => new Pair(invalidName!);
 
         // Assert
-        Assert.Throws<ArgumentException>(act);
+        Assert.Throws<ArgumentNullException>(act);
     }
 
     [Fact]
