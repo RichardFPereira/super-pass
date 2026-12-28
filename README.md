@@ -14,15 +14,24 @@ The architecture is not designed up front. It grows from the problems each incre
 |---|---|---|
 | Pairs and match | M1 (two pairs, required and different names) | Done |
 | Word bank | W2–W6 (cleaning, valid words, no repeated words) | Done |
-| Match | M5 (at least 40 words to start) | Next: [#3](https://github.com/RichardFPereira/super-pass/issues/3) |
+| Match | M5 (at least 40 words to start) | Done |
 | Match | M2–M4, M6 (first pair, rounds per pair, end of match, words drawn once) | Not started |
-| Round | R1–R7 (preparation, timer, *Hit*, *Skip*, score) | Not started |
+| Round | R3, R4 (*Hit* and *Skip*) | Next |
+| Round | R1, R2, R5–R7 (preparation, timer, end of round, score) | Not started |
 
 Open work: [GitHub issues](https://github.com/RichardFPereira/super-pass/issues).
 
 ### Planned direction
 
-After M5, the word bank moves to a database with an API to maintain it (only the Tech Lead edits words, behind a login). The UI comes after that. The architecture for this step is not decided yet; it will be recorded in an ADR when the first increment needs it.
+The project is built in this order:
+
+1. **Domain:** the normal rounds, then the [special round](docs/requirements/special-round.md) (rules approved, not started).
+2. **API** to maintain the word bank, behind an administrator login ([ADR-0007](docs/adr/0007-server-side-api.md)). [#16](https://github.com/RichardFPereira/super-pass/issues/16) is on hold until the domain is done.
+3. **Database** for the word bank.
+4. **Docker.**
+5. **Frontend** (Blazor).
+
+Decisions still open in each step are recorded in an ADR when the step needs them.
 
 ## Getting started
 
@@ -55,7 +64,7 @@ Formatting and lint are checked before code reaches `main` ([ADR-0006](docs/adr/
 ```
 src/SuperPass.Domain/          Game domain: Pair, Match, Word, WordBank
 tests/SuperPass.Domain.Tests/  xUnit tests for the domain
-docs/requirements/             Business rules of the current increment
+docs/requirements/             Business rules of the current and the next increment
 docs/adr/                      Architecture Decision Records
 docs/backlog/                  Frozen history of the first work items (001–004)
 .claude/                       AI agent setup: hooks, reviewer agent, skills

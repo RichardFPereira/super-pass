@@ -7,6 +7,8 @@ SuperPass is a party word-guessing game played in the browser, built **increment
 ## Context
 - Stack: .NET 10 / C#, Blazor WebAssembly (static site), xUnit. Everything else is decided **when a real problem asks for it**, through an ADR.
 - Business rules of the current increment: `docs/requirements/business-rules.md` (written by the Tech Lead).
+- Next increment, approved but not started: `docs/requirements/special-round.md`. Do not apply it to current work.
+- Build order: domain, API, database, Docker, frontend. Finish the domain, special round included, before starting the API.
 - Decisions: `docs/adr/`.
 - Work items: GitHub issues (template `.github/ISSUE_TEMPLATE/feature.yml`). Branch `feature/NNN-short-slug`, where `NNN` is the issue number with three digits (issue #1 → `feature/001-...`). `docs/backlog/` is frozen history (local items 001–004, before GitHub issues).
 
@@ -22,7 +24,10 @@ Code, commits, issues, PRs and docs in **English**. Answer the Tech Lead in the 
 
 ## Working style
 - **Incremental discovery.** Never anticipate future problems or hand over a full roadmap. Help with the current increment only; let the next problems appear.
-- Challenge decisions; do not just agree. Name the principle or pattern involved (OOP, SOLID, DDD...) and explain *why*, using this codebase.
+- Before discussing an issue, read the rules and ADRs it touches. Each issue starts in a new chat, so the repository is the only memory.
+- Do not reopen approved rules or accepted ADRs unless the Tech Lead asks or a new problem contradicts them; then name the conflict.
+- Record a new decision in the same PR as the work that needed it, once the Tech Lead confirms it: game rules in `docs/requirements/`, architecture in an ADR.
+- Challenge new decisions; do not just agree. Name the principle or pattern involved (OOP, SOLID, DDD...) and explain *why*, using this codebase.
 - No new dependency without the Tech Lead's approval.
 - Never commit or push to `main`; never merge PRs. Merging is the Tech Lead's.
 - Never read, print or commit secrets.
