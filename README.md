@@ -16,8 +16,8 @@ The architecture is not designed up front. It grows from the problems each incre
 | Word bank | W2–W6 (cleaning, valid words, no repeated words) | Done |
 | Match | M5 (at least 40 words to start) | Done |
 | Match | M2–M4, M6 (first pair, rounds per pair, end of match, words drawn once) | Not started |
-| Round | R3, R4 (*Hit* and *Skip*) | Next |
-| Round | R1, R2, R5–R7 (preparation, timer, end of round, score) | Not started |
+| Round | R3, R4 (*Hit* and *Skip*); R5, R6 for a round that ends with all words hit | Done |
+| Round | R1, R2, R7 (preparation, drawing words, timer, match score); R5, R6 when time runs out | Not started |
 
 Open work: [GitHub issues](https://github.com/RichardFPereira/super-pass/issues).
 
@@ -62,7 +62,7 @@ Formatting and lint are checked before code reaches `main` ([ADR-0006](docs/adr/
 ## Project structure
 
 ```
-src/SuperPass.Domain/          Game domain: Pair, Match, Word, WordBank
+src/SuperPass.Domain/          Game domain: Pair, Match, Round, Word, WordBank
 tests/SuperPass.Domain.Tests/  xUnit tests for the domain
 docs/requirements/             Business rules of the current and the next increment
 docs/adr/                      Architecture Decision Records
